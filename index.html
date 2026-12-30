@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#35b6ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Lost Luggage - pick a bag off the carousel and see what is inside." />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>Lost Luggage</title>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu">
+    <div class="logo">
+      <span class="logo-tag">✈ CAROUSEL 7</span>
+      <h1><span>LOST</span><span>LUGGAGE</span></h1>
+    </div>
+    <p class="prompt"><span class="mouse">click</span><span class="touch">tap</span> anywhere to place bet and play</p>
+    <p class="fine">Demo credits only · RTP 96%</p>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="top">
+      <div class="pill" id="balance-pill">
+        <span class="lbl">Balance</span>
+        <span class="val" id="balance">0.00</span>
+      </div>
+      <div class="btns">
+        <button id="btn-info" class="round" aria-label="Bags and odds">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="1.6"/><rect x="10.5" y="10" width="3" height="9" rx="1.5"/></svg>
+        </button>
+        <button id="btn-sound" class="round" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="waves" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="bottom">
+      <p class="hint" id="hint"><span class="mouse">Click</span><span class="touch">Tap</span> a bag to bet and open it</p>
+      <div class="stake">
+        <button id="stake-down" class="round" aria-label="Lower bet">−</button>
+        <div class="pill center">
+          <span class="lbl">Bet per bag</span>
+          <span class="val" id="stake">1.00</span>
+        </div>
+        <button id="stake-up" class="round" aria-label="Raise bet">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="r-bag" id="r-bag"></div>
+    <div class="r-mult" id="r-mult"></div>
+    <div class="r-name" id="r-name"></div>
+    <div class="r-win" id="r-win"></div>
+  </div>
+
+  <div id="tip" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+
+  <div id="modal" class="hidden">
+    <div class="sheet">
+      <button id="modal-close" class="round" aria-label="Close">×</button>
+      <h2>The bags</h2>
+      <p class="sub">Every bag is the same bet at the same <b>96% RTP</b>. Riskier bags pay less often, but hide bigger prizes.</p>
+      <div id="bag-list"></div>
+      <p class="sub small">Results are decided by a random draw the moment you place your bet. This is a demo that uses play credits only — no real money.</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
